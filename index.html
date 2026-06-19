@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When Job Boards Aren't Working: Use Your Secret Weapon — Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Oxygen:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#567A99;
+    --navy:#283948;
+    --teal:#0E7389;
+    --orange:#FF9900;
+    --lime:#82C341;
+    --body:#555454;
+    --muted:#999999;
+    --nav-text:#333333;
+    --page-bg:#EEEEEE;
+    --card-bg:#FFFFFF;
+    --soft:#EFEFEF;
+    --white:#FFFFFF;
+    --font-head:'Raleway',Helvetica,Arial,sans-serif;
+    --font-body:'Oxygen','Segoe UI',Helvetica,Arial,sans-serif;
+    --font-ui:'Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif;
+    --wrap:880px;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--page-bg);color:var(--body);
+    font-family:var(--font-body);font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--font-head);color:var(--navy);line-height:1.2;font-weight:700;}
+  p{margin:0 0 1.1em;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .punch{color:var(--orange);}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--teal);z-index:200;transition:width .1s linear;}
+
+  /* nav */
+  nav.bar{
+    position:sticky;top:0;z-index:150;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(6px);border-bottom:1px solid #e2e2e2;
+  }
+  nav.bar .inner{
+    max-width:var(--max);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-family:var(--font-head);font-weight:700;color:var(--navy);font-size:19px;letter-spacing:.5px;}
+  .brand .dot{color:var(--lime);}
+  .navlinks{display:flex;gap:22px;font-family:var(--font-ui);font-size:15px;flex-wrap:wrap;}
+  .navlinks a{color:var(--nav-text);}
+  .navlinks a:hover{color:var(--teal);text-decoration:none;}
+  @media(max-width:760px){.navlinks{display:none;}}
+
+  /* hero */
+  header.hero{background:var(--navy);color:var(--white);padding:88px 0 76px;}
+  header.hero .wrap{max-width:var(--max);}
+  .eyebrow{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:3px;
+    font-size:14px;color:var(--lime);margin:0 0 18px;}
+  header.hero h1{color:var(--white);font-size:54px;margin:0 0 22px;max-width:14ch;}
+  header.hero p.sub{color:#cdd6de;font-size:21px;max-width:60ch;margin:0 0 40px;}
+  @media(max-width:680px){header.hero h1{font-size:38px;}header.hero p.sub{font-size:18px;}}
+
+  .statstrip{display:flex;flex-wrap:wrap;gap:14px;}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;padding:18px 22px;min-width:150px;flex:1;}
+  .stat .num{font-family:var(--font-head);font-weight:700;font-size:34px;color:var(--orange);line-height:1;}
+  .stat .lbl{font-family:var(--font-ui);font-size:14px;color:#cdd6de;margin-top:8px;}
+
+  /* generic section */
+  section{padding:64px 0;}
+  section.alt{background:var(--white);}
+  section h2.section-title{font-size:30px;margin:0 0 8px;}
+  .lead{font-size:20px;color:var(--navy);}
+
+  /* module header */
+  .module-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:8px;}
+  .module-num{flex:0 0 auto;width:64px;height:64px;border-radius:50%;
+    background:var(--primary);color:var(--white);font-family:var(--font-head);
+    font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;}
+  .module-head h2{font-size:32px;margin:6px 0 0;}
+  .module-head .kicker{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:2px;
+    font-size:13px;color:var(--teal);font-weight:600;}
+
+  /* objectives */
+  .objectives{background:var(--soft);border-left:4px solid var(--primary);
+    border-radius:0 8px 8px 0;padding:22px 26px;margin:26px 0 34px;}
+  .objectives h4{margin:0 0 12px;font-size:16px;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary);}
+  .objectives ul{margin:0;padding-left:20px;}
+  .objectives li{margin:0 0 8px;}
+
+  h3.lesson{font-size:24px;color:var(--primary);margin:40px 0 14px;}
+
+  /* steps */
+  .steps{counter-reset:step;margin:24px 0 8px;padding:0;list-style:none;}
+  .steps>li{position:relative;padding:4px 0 22px 64px;}
+  .steps>li:not(:last-child){border-left:2px solid #dce3e9;margin-left:21px;padding-left:43px;}
+  .steps>li:not(:last-child)::after{content:"";}
+  .steps>li .badge{counter-increment:step;position:absolute;left:0;top:0;
+    width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;
+    font-family:var(--font-head);font-weight:700;font-size:18px;
+    display:flex;align-items:center;justify-content:center;}
+  .steps>li:not(:last-child) .badge{left:0;}
+  .steps>li .badge::before{content:counter(step);}
+  .steps>li h4{margin:6px 0 6px;font-size:19px;color:var(--navy);}
+  .steps>li p{margin:0;}
+
+  /* callouts */
+  .callout{border-radius:10px;padding:20px 24px;margin:26px 0;font-size:17px;}
+  .callout .tag{font-family:var(--font-ui);font-weight:600;text-transform:uppercase;
+    letter-spacing:1.5px;font-size:12px;display:block;margin-bottom:8px;}
+  .callout.fact{background:#eef4f7;border:1px solid #d4e2ea;}
+  .callout.fact .tag{color:var(--primary);}
+  .callout.fact .big{font-family:var(--font-head);font-weight:700;color:var(--orange);font-size:22px;}
+  .callout.tip{background:#e9f3ee;border-left:4px solid var(--lime);}
+  .callout.tip .tag{color:#4e7a2f;}
+  .callout.script{background:#f6f7f8;border-left:4px solid var(--teal);font-family:var(--font-body);}
+  .callout.script .tag{color:var(--teal);}
+  .callout.script .quote{font-style:italic;color:var(--navy);}
+
+  /* do / avoid grid */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0;}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr;}}
+  .pcard{border-radius:10px;padding:22px 24px;}
+  .pcard h4{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:10px;}
+  .pcard ul{margin:0;padding-left:18px;}
+  .pcard li{margin:0 0 8px;}
+  .pcard.avoid{background:#f3f2f1;border:1px solid #e0ddda;}
+  .pcard.avoid h4{color:var(--navy);}
+  .pcard.do{background:#eaf4ef;border:1px solid #cfe6d8;}
+  .pcard.do h4{color:#3f7029;}
+  .mark{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;color:#fff;flex:0 0 auto;}
+  .mark.x{background:var(--muted);}
+  .mark.v{background:var(--lime);}
+
+  /* example chips */
+  .example{background:#fff;border:1px dashed var(--primary);border-radius:8px;padding:16px 20px;margin:14px 0;}
+  .example .who{font-family:var(--font-head);font-weight:700;color:var(--primary);margin-bottom:4px;}
+  .example p{margin:0;font-style:italic;color:var(--navy);}
+
+  /* scene break (navy) */
+  .scene{background:var(--navy);color:#fff;}
+  .scene h2,.scene h3{color:#fff;}
+  .scene p{color:#cdd6de;}
+  .scene .wrap{max-width:760px;}
+  .scene .big-quote{font-family:var(--font-head);font-weight:700;font-size:26px;color:#fff;line-height:1.35;}
+
+  /* checklist */
+  .checklist{background:var(--soft);border-radius:10px;padding:26px 28px;margin:36px 0 8px;}
+  .checklist h4{margin:0 0 16px;font-size:16px;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary);}
+  .checklist label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;
+    border-bottom:1px solid #e3e3e3;}
+  .checklist label:last-child{border-bottom:none;}
+  .checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:0 0 auto;}
+  .checklist label span{transition:color .15s,opacity .15s;}
+  .checklist input:checked + span{color:var(--muted);text-decoration:line-through;opacity:.7;}
+
+  /* coaching CTA */
+  .cta{background:var(--teal);color:#fff;border-radius:12px;padding:30px 32px;margin:34px 0;
+    display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .cta h4{color:#fff;margin:0 0 6px;font-size:21px;}
+  .cta p{margin:0;color:#e3f1f4;max-width:60ch;}
+  .cta a.btn{background:var(--orange);color:#3a2600;font-family:var(--font-ui);font-weight:600;
+    padding:13px 26px;border-radius:8px;white-space:nowrap;}
+  .cta a.btn:hover{text-decoration:none;filter:brightness(1.06);}
+
+  /* footer */
+  footer{background:var(--navy);color:#cdd6de;padding:54px 0 40px;}
+  footer .wrap{max-width:var(--max);}
+  footer h3{color:#fff;font-size:22px;margin:0 0 12px;}
+  footer p{color:#aebac4;}
+  footer .next{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;padding:22px 26px;margin:18px 0 30px;}
+  footer .fine{font-size:14px;color:#8a99a4;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;margin-top:10px;}
+
+  .divider-note{color:var(--muted);font-size:15px;font-style:italic;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="bar">
+  <div class="inner">
+    <div class="brand">Career Life Academy<span class="dot">.</span></div>
+    <div class="navlinks">
+      <a href="#start">Start</a>
+      <a href="#module-1">1 · Job Boards</a>
+      <a href="#module-2">2 · The Resume</a>
+      <a href="#module-3">3 · LinkedIn</a>
+      <a href="#module-4">4 · Networking</a>
+      <a href="#module-5">5 · Tracking</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Self-Paced Tutorial</p>
+    <h1>When Job Boards Aren't Working: Use Your <span class="punch">Secret Weapon</span></h1>
+    <p class="sub">Most online applications go nowhere. This tutorial walks you through the approach that actually fills jobs: reaching hiring decision-makers directly, before a position is ever posted.</p>
+    <div class="statstrip">
+      <div class="stat"><div class="num">~3%</div><div class="lbl">of online applicants ever hear back from an employer</div></div>
+      <div class="stat"><div class="num">70–80%</div><div class="lbl">of openings are filled before they're posted online</div></div>
+      <div class="stat"><div class="num">70–85%</div><div class="lbl">of positions are filled through some form of networking</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- HOW TO USE -->
+<section id="start" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">How to use this <span class="punch">tutorial</span></h2>
+    <p class="lead">Five modules, in order. The first time through, follow them start to finish.</p>
+    <p>Each module opens with what you'll learn, walks you through the steps, and ends with a short action checklist you can tick off as you go. The whole system rests on one move, which is getting your resume in front of a real person instead of an applicant-tracking robot.</p>
+    <p>You don't have to stop applying online. You just stop relying on it. The research is blunt about why.</p>
+    <div class="callout fact">
+      <span class="tag">The numbers behind this course</span>
+      Only about <span class="big">3%</span> of people who apply through job boards are ever contacted by an employer. Meanwhile, between 70% and 80% of open positions never get published at all. If you're only applying online, you're competing for the small slice of jobs that are both posted and still genuinely open.
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1 -->
+<section id="module-1">
+  <div class="wrap">
+    <div class="module-head">
+      <div class="module-num">1</div>
+      <div>
+        <span class="kicker">Module One</span>
+        <h2>Why Job Boards <span class="punch">Waste Your Time</span></h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <h4>What you'll learn</h4>
+      <ul>
+        <li>Why a lot of the postings you see don't lead to a real hire</li>
+        <li>Why the best positions rarely show up online in the first place</li>
+        <li>Why you need a different strategy that respects your time</li>
+      </ul>
+    </div>
+
+    <p>Applying online feels productive. You sit at home in your pajamas, coffee in hand, firing off applications. Then weeks pass with no reply from anyone, and it starts to sink in that something is off. The problem isn't your effort. It's the channel.</p>
+
+    <h3 class="lesson">Many of those jobs don't really exist</h3>
+    <p>In 2013 the <em>Wall Street Journal</em> ran a story called "Beware the Phantom Job Listing." The point still holds: the role you applied for may already be filled, or it may never have been open. Companies post jobs that aren't truly available for a few reasons.</p>
+    <p>Some want to look fair and avoid discrimination claims, so they collect resumes and run interviews for a job that's already promised to someone. Others use postings as public relations, a way to look like they're growing. And some buy blocks of listings from sites like Monster or CareerBuilder; if an HR manager hasn't used the quota they paid for, they'll post phantom roles to avoid scrutiny, then shelve the applications.</p>
+    <p>Duncan Mathison, who wrote <em>Unlock the Hidden Job Market</em>, estimates that about half of available jobs are filled informally through the hiring manager's own contacts, not through job boards.</p>
+
+    <h3 class="lesson">The best positions rarely appear online</h3>
+    <p>Employers feel the flood too. In one study, 70% of employers said job boards generate too many candidates, and nearly six in ten admitted they don't have the resources to review all the applications they receive. So hiring managers look for a shortcut, and the easiest one is hiring someone already inside the company or referred by someone they trust. An internal candidate almost always beats a stranger from a job board.</p>
+    <p>Matt Youngquist, President of Career Horizons, points to studies showing that between 70% and 80% of positions are never published online at all.</p>
+    <div class="callout fact">
+      <span class="tag">Picture it</span>
+      Leaders at a company like Microsoft may know months ahead that Ralph, the Director of Sales, is retiring, or that Carol, a Regional Account Manager, is relocating to headquarters at year-end. The seats aren't empty yet, so the jobs aren't posted. By the time the listing finally hits the internet, the manager usually already knows who they want.
+    </div>
+    <p>So if you're surfing job boards waiting for the perfect posting, you're often arriving after the decision has been made. There's a better place to spend your energy.</p>
+
+    <div class="checklist">
+      <h4>Module 1 — Action checklist</h4>
+      <label><input type="checkbox"><span>Stop measuring your search by "applications submitted."</span></label>
+      <label><input type="checkbox"><span>Accept that most postings are either filled, fake, or about to be filled internally.</span></label>
+      <label><input type="checkbox"><span>Commit to spending most of your time on the hidden job market instead.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 -->
+<section id="module-2" class="alt">
+  <div class="wrap">
+    <div class="module-head">
+      <div class="module-num">2</div>
+      <div>
+        <span class="kicker">Module Two</span>
+        <h2>The <span class="punch">High-Impact</span> Resume</h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <h4>What you'll learn</h4>
+      <ul>
+        <li>How savvy job seekers get past applicant-tracking systems entirely</li>
+        <li>How to build and use a high-impact resume that reaches a decision-maker's desk</li>
+        <li>How to find the names and addresses of the people who actually do the hiring</li>
+      </ul>
+    </div>
+
+    <h3 class="lesson">Find the back door</h3>
+    <p>Think about the weekend before Christmas at a packed store. Every checkout line is a mile long. Then you remember the register over in the pharmacy, where only a few people are waiting, some of them buying ordinary items just like you. You take the shorter line and you're home in half the time.</p>
+    <p>A job search works the same way. You can stand in the long, slow job-board line with hundreds of other applicants, or you can look for a side door to the people who make hiring decisions. Very few candidates bother, so if you do, you're not competing against a crowd. As HR expert Lou Adler points out, candidates who reach managers directly get judged on their track record and leadership, not on how neatly their resume matches a keyword list. Reaching out directly signals confidence and initiative on its own.</p>
+
+    <h3 class="lesson">Build the high-impact resume</h3>
+    <p>This is a printed resume you mail straight to a hiring manager, designed to catch a busy person's eye. Here's the process.</p>
+    <ol class="steps">
+      <li><span class="badge"></span>
+        <h4>Copy your standard resume</h4>
+        <p>Start from the digital version you already use, the one written to satisfy both software and human readers.</p>
+      </li>
+      <li><span class="badge"></span>
+        <h4>Widen the left margin to 3 inches</h4>
+        <p>That open column on the left is where your handwritten note will go. In Microsoft Word, change the left margin from 1 inch to 3 inches, then walk through the document to fix page breaks and bullet spacing. Add your name and a page number to the header on every page after the first. Not confident in Word? Use the high-impact template included with the course, paste your content in, and adjust the page breaks. Aim for two to three pages.</p>
+      </li>
+      <li><span class="badge"></span>
+        <h4>Highlight, then print and staple</h4>
+        <p>Before printing, highlight the few details you most want the manager to notice so the page is easy to skim. Don't highlight everything, or you've highlighted nothing. Then print a hard copy and staple the pages.</p>
+      </li>
+      <li><span class="badge"></span>
+        <h4>Handwrite a note in blue ink</h4>
+        <p>Use the open left margin on page one. Blue ink stands out against the black print. Write neatly, use the executive's first name, and if you have the job description, work a couple of its keywords into your note. You're both professionals, even if you're not at the same rung yet, and a neat personal note makes it far more likely an assistant passes your resume to the boss.</p>
+      </li>
+      <li><span class="badge"></span>
+        <h4>Mail it</h4>
+        <p>Put it in a regular business envelope, hand-address it with the executive's name and address, add a stamp, and send it. Writing "Personal" on the envelope can help it reach the right desk.</p>
+      </li>
+    </ol>
+
+    <p class="divider-note">A few sample notes for that left margin:</p>
+    <div class="example"><div class="who">Carol</div><p>Congratulations on Company XYZ's expansion into Dallas! I have 25 years of experience building high performing teams in manufacturing. I'd love to discuss joining your team.</p></div>
+    <div class="example"><div class="who">Brian</div><p>I read the Wall Street Journal piece on Company ABC's new breast cancer trial. After 15 years in pharmaceutical sales, and losing my mom to breast cancer, I understand why your mission matters. If you need help spreading the word about your treatments, please give me a call.</p></div>
+    <div class="example"><div class="who">Paul</div><p>I saw your posting for an Account Manager. Looks like you could use a driven team member with a record of building key partnerships. I admire your growth and know I can help expand your footprint fast. I'd love to talk.</p></div>
+
+    <h3 class="lesson">Follow up by phone</h3>
+    <p>Five to seven days after mailing, call the executive. If you reach voicemail, leave something short and warm:</p>
+    <div class="callout script">
+      <span class="tag">Voicemail</span>
+      <p class="quote">"Hi Bob, this is Dana. I'm following up on some materials I sent you last week. I'd love to talk about a few challenges your sales team is facing. Would it be too much to ask you to give me a call back? Have a great day. Dana, 303-333-3333."</p>
+    </div>
+    <p>If they actually pick up, be ready. Have a little intelligence on the company so you can show real interest. Keep it brief and let them do most of the talking:</p>
+    <div class="callout script">
+      <span class="tag">Live call</span>
+      <p class="quote">"Bob, this is Dana. Is now a bad time? Great, I'll only take five minutes. I wanted to check whether you got the materials I sent a couple of weeks ago. Wonderful. Would it be out of line to ask what's keeping you up at night lately, about the company, I mean?"</p>
+    </div>
+    <p>Your goal is a relationship, not a hard sell. Listen, ask about their challenges, and share a relevant SPAR story (one of your short, prepared examples of a result you've delivered) when it fits. As you close, sum up the problem they described and how you'd solve it, then ask to drop examples of your work by their office or meet for coffee. Some people will be generous, a few will be curt. Thank the curt ones and move on. In practice, far more people are kind than not.</p>
+
+    <div class="cta">
+      <div>
+        <h4>Want this done for you?</h4>
+        <p>A Career Life Academy coach can format your high-impact resume and tighten your resume for tracking systems, so it makes it through both the software and the front desk.</p>
+      </div>
+      <a class="btn" href="#">Book 1-on-1 coaching</a>
+    </div>
+
+    <h3 class="lesson">Find the right name and address</h3>
+    <p>Now you need someone to send it to. Start with the company's own website and its leadership or team pages. Look for the decision-maker whose area lines up with the job you want; if you're in sales, that's often a marketing or sales leader. Double-check the spelling of every name. Spell it wrong and your resume is almost guaranteed to land in the trash.</p>
+    <p>LinkedIn is the other workhorse. Search the company name, open its page, and click "See all employees on LinkedIn." From there you can open individual profiles, and "See contact info" shows whatever details that person chose to share. In a big company, narrow the search by typing a title, company, and city together, like "general manager, Merck, Philadelphia," and use "All filters" to refine further. Once you know roughly where the person works, a company website, online phone book, or Google Maps will get you the mailing address.</p>
+
+    <div class="checklist">
+      <h4>Module 2 — Action checklist</h4>
+      <label><input type="checkbox"><span>Reformat your resume with a 3-inch left margin (or use the template).</span></label>
+      <label><input type="checkbox"><span>Highlight only the few most important points.</span></label>
+      <label><input type="checkbox"><span>Write a blue-ink note using the manager's first name and a keyword or two.</span></label>
+      <label><input type="checkbox"><span>Mail it, hand-addressed, marked "Personal."</span></label>
+      <label><input type="checkbox"><span>Find and verify the decision-maker's name and address.</span></label>
+      <label><input type="checkbox"><span>Schedule a follow-up call for 5–7 days out.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 -->
+<section id="module-3">
+  <div class="wrap">
+    <div class="module-head">
+      <div class="module-num">3</div>
+      <div>
+        <span class="kicker">Module Three</span>
+        <h2>Find Your Future Boss on <span class="punch">LinkedIn</span></h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <h4>What you'll learn</h4>
+      <ul>
+        <li>How to widen your network fast</li>
+        <li>How to find and contact hiring managers and recruiters</li>
+        <li>What to do once a decision-maker connects with you</li>
+      </ul>
+    </div>
+
+    <h3 class="lesson">Widen your network first</h3>
+    <p>Before anything else, grow your connections. Connect with everyone you reasonably can, because reach is the whole point.</p>
+    <p>Start with your first-degree connections, the people you already know. A quick message works:</p>
+    <div class="callout script">
+      <span class="tag">Message a contact you know</span>
+      <p class="quote">"Sasha, I'm looking for my next adventure. I'd appreciate any leads you can pass along. Many thanks, Jenn. 303-867-5309."</p>
+    </div>
+    <p>You're limited to 300 characters, so keep it tight. Next, mine your alumni network. Search your school's name, scroll to the Alumni button, and you'll see where graduates live and work. You could pull up everyone from your school who lives near Denver or works at a target company, then connect with a short line:</p>
+    <div class="callout script">
+      <span class="tag">Alumni connection</span>
+      <p class="quote">"We haven't met, but we're both alums of Texas A&amp;M. I'd like to add you to my network."</p>
+    </div>
+    <p>You can also search by company, open the company page, click "See all employees," and use Locations to find people near you. When you connect with a stranger, you usually don't need a message unless you share a mutual contact or some real common ground.</p>
+    <div class="callout tip">
+      <span class="tag">Target</span>
+      Aim for at least 500 first-degree connections who personally accepted your invite. They may not be able to introduce you to a hiring manager, but everyone <em>they</em> know becomes a second-degree connection, and that's where the real reach lives. Job-search strategist Jenny Foss has a well-known video on working those second-degree connections that's worth a watch.
+    </div>
+
+    <h3 class="lesson">Contact hiring managers and recruiters</h3>
+    <p>Once you're comfortable connecting, go after the right people. Type a decision-maker's job title into the search box, say "Director of Marketing," and either pick a company from the dropdown or click "see all results." Filter by location or company to narrow it down. You don't need to send a message when you connect with a manager. Just keep a running spreadsheet of the people you'll mail high-impact resumes to. If they connect back, following up later is easy.</p>
+    <p>Recruiters are worth the same effort. Search the keyword <strong>RECRUITER</strong> to find HR people in your area or at specific companies, and send a short note when one fits your goals. Because titles vary, also search the keyword <strong>TALENT</strong>. A reusable message does the job:</p>
+    <div class="callout script">
+      <span class="tag">Recruiter outreach</span>
+      <p class="quote">"Sarah, I'm a revenue and market maker who's good at building winning teams. If you know anyone wrestling with growth challenges, let's talk. Marki, 123-456-7890."</p>
+    </div>
+    <p>Save that wording in a file and reuse it. Don't be discouraged by silence; plenty of decision-makers barely touch LinkedIn. You only need one good connection to land the right job.</p>
+
+    <h3 class="lesson">You're connected. Now what?</h3>
+    <p>Send the high-impact resume with its blue-ink note, then call about a week later. Practice your opening:</p>
+    <div class="callout script">
+      <span class="tag">Opening the call</span>
+      <p class="quote">"Hi Brandon, this is Jan. We connected on LinkedIn about a month ago. Did I catch you in the middle of something? Great, I'll only take five minutes. I wanted to check whether you got the materials I sent last week."</p>
+    </div>
+    <p>If they received it, ask how things are going and work toward their challenges during the conversation. If they didn't, ask the best way to get them a short summary of how you solve problems. Around the four-minute mark, honor the five minutes you promised and start to close by asking whether it'd be an imposition to set a time to talk more about how you might help with their priorities. Seek first to understand, then to be understood.</p>
+    <p>Have a voicemail and a LinkedIn message ready as backups:</p>
+    <div class="callout script">
+      <span class="tag">LinkedIn follow-up</span>
+      <p class="quote">"Hi Brandon, just making sure you received the materials I sent last week. I'd love to talk about getting involved in your strategic initiatives. Jan, 333-333-3333."</p>
+    </div>
+    <p>Stay positive while you follow up. You'll hear some nos, maybe a lot of them, before you get a yes. One study found professional salespeople need somewhere between 7 and 13 interactions with a contact before a lead converts. Don't expect a hire after one call. Build the relationship so that when the right seat opens, they think of you.</p>
+
+    <div class="checklist">
+      <h4>Module 3 — Action checklist</h4>
+      <label><input type="checkbox"><span>Connect with your known contacts and alumni.</span></label>
+      <label><input type="checkbox"><span>Build toward 500+ first-degree connections.</span></label>
+      <label><input type="checkbox"><span>Search target job titles, RECRUITER, and TALENT.</span></label>
+      <label><input type="checkbox"><span>Log every decision-maker on your tracking spreadsheet.</span></label>
+      <label><input type="checkbox"><span>Send the resume, then follow up by phone, voicemail, or message.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4 -->
+<section id="module-4" class="alt">
+  <div class="wrap">
+    <div class="module-head">
+      <div class="module-num">4</div>
+      <div>
+        <span class="kicker">Module Four</span>
+        <h2>Networking That <span class="punch">Actually Works</span></h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <h4>What you'll learn</h4>
+      <ul>
+        <li>The networking habits that quietly sink most job seekers</li>
+        <li>What the most successful networkers do instead</li>
+        <li>Where to find people worth meeting</li>
+      </ul>
+    </div>
+
+    <p>Between 70% and 85% of open positions are filled through networking, which makes it the single best use of your time. But there's a right way and a wrong way, and the wrong way is common.</p>
+
+    <div class="grid2">
+      <div class="pcard avoid">
+        <h4><span class="mark x">✕</span>Worst practices</h4>
+        <ul>
+          <li><strong>Pushy.</strong> People at events came to mingle and learn, not to find you a job. Push too hard and you read as someone who only wants a paycheck.</li>
+          <li><strong>Creepy.</strong> Nobody likes feeling stalked at a conference or buried in follow-up calls.</li>
+          <li><strong>Abusing LinkedIn.</strong> Finding someone online and then hounding them for an interview just makes people angry.</li>
+          <li><strong>Going it alone.</strong> Isolating yourself almost guarantees a slow, frustrating search.</li>
+        </ul>
+      </div>
+      <div class="pcard do">
+        <h4><span class="mark v">✓</span>Best practices</h4>
+        <ul>
+          <li><strong>Have real conversations.</strong> Listen more than you talk and ask about their challenges.</li>
+          <li><strong>Use the network you forgot you had.</strong> Filter old connections by title or company and reconnect.</li>
+          <li><strong>Work the conferences.</strong> Find target-company speakers ahead of time and talk to them.</li>
+          <li><strong>Get out locally and volunteer.</strong> New people, new rooms, new leads.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="lesson">Learn to "tiptoe"</h3>
+    <p>In a study of more than 3,000 job seekers, Lou Adler found that 80% to 95% of people are employed but open to the right opportunity. He called them "tiptoers," who are quietly thinking about a change and reaching out to close associates, and "passive" seekers, who are happy but willing to explore. The striking part: 47% of unemployed and underemployed seekers found work through networking, compared with 60% of tiptoers and 62% of passive seekers. The quieter approach wins.</p>
+    <p>So how do you tiptoe? Lead with conversation. Writing in Fast Company in 2016, Stephanie Vozza noted that the best conversationalists listen more than they talk. Instead of going on about yourself, show genuine interest in the manager's situation:</p>
+    <div class="callout script">
+      <span class="tag">Conversation openers</span>
+      <p class="quote">"So what keeps you up at night? About work, I mean." And if they're not comfortable getting specific: "What do you think are the biggest challenges facing leaders in this industry right now?"</p>
+    </div>
+    <p>Then put LinkedIn to work. Check who you've lost track of, filter by title or company, and let the right people know you're looking:</p>
+    <div class="callout script">
+      <span class="tag">Reconnecting</span>
+      <p class="quote">"Misha, it's been a long time, hope all is well. I'm looking for my next opportunity and would appreciate hearing about anyone who could use my skills. Let's catch up soon. Jason, 123-456-7890."</p>
+    </div>
+
+    <h3 class="lesson">Show up where the right people are</h3>
+    <p>Review conference programs for speakers from companies you're targeting, then plan your time to meet them and sit in on their talks. That gives you a natural reason to follow up afterward. Always bring a resume or a one-page executive profile with a photo; the picture helps a manager remember you among everyone else they met. At Career Life Academy we've had a client land a senior role after chatting with a company owner at a job fair, and another who met his next employer at a trade show.</p>
+    <p>Beyond conferences, search for local events through your Chamber of Commerce, Meetup, and Eventbrite. The goal is always to meet new people from different organizations, because you might be one introduction away from the decision-maker you need. Volunteering does the same thing, keeps you visible, and gives you a good answer when someone asks what you've been doing with your time off.</p>
+
+    <div class="cta">
+      <div>
+        <h4>Need a one-page executive profile?</h4>
+        <p>Career Life Academy can build the photo-and-highlights profile you hand out at conferences and job fairs, so you're ready the moment someone asks.</p>
+      </div>
+      <a class="btn" href="#">Book 1-on-1 coaching</a>
+    </div>
+
+    <div class="checklist">
+      <h4>Module 4 — Action checklist</h4>
+      <label><input type="checkbox"><span>Drop the pushy, creepy, and isolated habits.</span></label>
+      <label><input type="checkbox"><span>Reconnect with dormant contacts on LinkedIn.</span></label>
+      <label><input type="checkbox"><span>Find one upcoming conference with a target-company speaker.</span></label>
+      <label><input type="checkbox"><span>Sign up for one local event and consider a volunteer role.</span></label>
+      <label><input type="checkbox"><span>Carry a resume or one-page executive profile at all times.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5 -->
+<section id="module-5">
+  <div class="wrap">
+    <div class="module-head">
+      <div class="module-num">5</div>
+      <div>
+        <span class="kicker">Module Five</span>
+        <h2>Track <span class="punch">Every Lead</span></h2>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <h4>What you'll learn</h4>
+      <ul>
+        <li>Why a tracking system is non-negotiable once you're reaching out at scale</li>
+        <li>Exactly what to record for each contact</li>
+      </ul>
+    </div>
+
+    <p>You'll soon be in touch with many decision-makers across many organizations, sometimes several people at the same company. Nothing is worse than a hiring manager from a great company calling you back and you can't place who they are or which job you wanted. A simple system fixes that.</p>
+
+    <h3 class="lesson">Build a simple spreadsheet</h3>
+    <p>An Excel spreadsheet is all you need. You can download the sample included with the course or build your own. For each lead, record:</p>
+    <div class="callout fact">
+      <span class="tag">Columns to include</span>
+      Date you applied online (if you did), organization name, status (no response, interviewing, or rejected), position title, hiring manager's name, address, phone, email, and any other contact info such as a LinkedIn profile. Then note whether you saved the job description, whether you personalized a high-impact resume, the date you sent it, the date to follow up, the result of that follow-up, and any notes from the conversation.
+    </div>
+    <p>Double-check, even triple-check, the accuracy of what you enter, especially names and contact details. The devil is in the details when you're targeting specific people. Keep your notes specific and complete so you're ready the moment a response comes in.</p>
+
+    <div class="checklist">
+      <h4>Module 5 — Action checklist</h4>
+      <label><input type="checkbox"><span>Set up your tracking spreadsheet (download the sample or build your own).</span></label>
+      <label><input type="checkbox"><span>Log every contact, resume sent, and follow-up date.</span></label>
+      <label><input type="checkbox"><span>Verify names and contact details before saving.</span></label>
+      <label><input type="checkbox"><span>Add conversation notes after every call.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE BREAK RECAP -->
+<section class="scene">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--lime);">You finished the course</p>
+    <p class="big-quote">Online applications are a dead end for roughly 97% of job seekers. Between 70% and 85% of jobs get filled by people who reach decision-makers directly. Now you're one of them.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Keep going</h3>
+    <p>Finding the right job takes persistence, not luck. You've got the system; now sharpen the part that closes it.</p>
+    <div class="next">
+      <strong style="color:#fff;">Recommended next:</strong> the iRockIT course <em>"Power Interviewing – Ready, Set, You're Hired!"</em> Taking it now gives you plenty of runway to get your interview skills ready before the call comes. If reaching out to strangers makes you nervous, <em>"Get Your Head in the Game: Gearing Up for Your Job Search"</em> builds the confidence and resilience this process asks of you.
+    </div>
+    <p class="fine">Career Life Academy · When Job Boards Aren't Working: Use Your Secret Weapon. Statistics and frameworks cited from the course, including work by Duncan Mathison, Matt Youngquist, Lou Adler, and Stephanie Vozza.</p>
+  </div>
+</footer>
+
+<script>
+  // reading progress bar
+  var bar = document.getElementById('progress');
+  function updateBar(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateBar, {passive:true});
+  window.addEventListener('resize', updateBar);
+  updateBar();
+</script>
+</body>
+</html>
